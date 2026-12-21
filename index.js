@@ -650,7 +650,7 @@ class mCamInstance extends InstanceBase {
 			}
 
 			req.on('error', (err) => { // process request errors
-				resolve(err)
+				resolve(err instanceof Error ? { status: 0, headers: {}, data: { code: 'connection_failure', error: { type: err.message, url: url } } } : err)
 			})
 
 			req.on('response', (res) => { // receiving response
